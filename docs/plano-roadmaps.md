@@ -18,7 +18,7 @@ A interação segue a referência (ganeko.dev/roadmaps), **sem copiar marca nem 
 ### Decisões tomadas
 
 - **Público, sem login.** Qualquer um acessa. O progresso fica no `localStorage` de cada navegador. Não há banco de dados.
-- **Tudo em PT-BR** na interface e nas aulas. README, nomes no código e commits em inglês (é o que um recrutador de fora lê no GitHub).
+- **Tudo em PT-BR** na interface e nas aulas. Nomes no código também em português; README e commits em inglês (é o que um recrutador de fora lê no GitHub).
 - **Um repositório só**, Next.js, sem monorepo.
 - **Conteúdo no próprio repositório:** as trilhas ficam em arquivos TypeScript tipados e as aulas em arquivos `.mdx`. Adicionar uma aula = criar um arquivo e fazer commit.
 - **Fontes de estudo são opcionais.** Um tópico pode não ter nenhuma. Curso que ainda vai ser comprado entra com `status: 'planejado'` e sem link, e aparece como "em breve".
@@ -318,7 +318,7 @@ Nesta etapa, só crie o CLAUDE.md (curto, até 60 linhas), com:
   - "Consulte o Context7 antes de usar APIs de Next.js, Tailwind, Motion ou MDX."
   - "Server Components por padrão; 'use client' só onde há interação (progresso, accordion)."
   - "Componentes nunca leem arquivos direto: usam src/conteudo/."
-  - "Interface e aulas em português do Brasil. Nomes de código, commits e README em inglês."
+  - "Interface e aulas em português do Brasil. Nomes de código em português, como no plano; commits e README em inglês."
   - "Toda animação respeita prefers-reduced-motion."
   - "Nunca invente links de fontes. Sem link verificado, use status 'planejado' sem url."
   - "Mudou o formato do progresso? Suba a versão da chave e migre os dados antigos."
