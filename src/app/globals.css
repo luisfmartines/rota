@@ -11,6 +11,7 @@
   --texto-suave: #a5a9b0;
   --destaque: #f0c04a;
   --sucesso: #7cc29a;
+  --perigo: #f28b7d;
 }
 
 @theme inline {
@@ -21,14 +22,32 @@
   --color-texto-suave: var(--texto-suave);
   --color-destaque: var(--destaque);
   --color-sucesso: var(--sucesso);
+  --color-perigo: var(--perigo);
+
+  --leading-relaxed: 1.6;
 
   --font-sans: var(--font-schibsted-grotesk);
   --font-mono: var(--font-jetbrains-mono);
 }
 
 @layer base {
+  /* Âncoras e foco não ficam atrás do cabeçalho e da barra fixos. */
+  html {
+    scroll-padding-top: 8rem;
+  }
+
   body {
     background-color: var(--fundo);
     color: var(--texto);
+  }
+
+  /* Só recebe foco pelo link "Pular para o conteúdo". */
+  main:focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 3px;
   }
 }
