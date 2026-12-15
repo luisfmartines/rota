@@ -1,11 +1,8 @@
 import Link from "next/link";
+import { contar } from "@/componentes/contar";
 import type { Trilha } from "@/conteudo/tipos";
 import { contarTopicos, resumirTrilha } from "@/conteudo/trilhas";
 import { BarraProgresso } from "./BarraProgresso";
-
-function contar(total: number, singular: string, plural: string) {
-  return `${total} ${total === 1 ? singular : plural}`;
-}
 
 type Props = { trilha: Trilha; totalAulas: number };
 

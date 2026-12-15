@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { SeloLida } from "@/componentes/aula/SeloLida";
 import { TrilhaCard } from "@/componentes/roadmap/TrilhaCard";
-import { getAulas, getAulasRecentes } from "@/conteudo/aulas";
+import { getAulas, getAulasRecentes, urlDaAula } from "@/conteudo/aulas";
 import { getTopico, getTrilhas } from "@/conteudo/trilhas";
 
 export default function Inicio() {
@@ -49,12 +50,19 @@ export default function Inicio() {
           </h2>
           <ul className="mt-6 divide-y divide-borda">
             {aulasRecentes.map((aula) => (
-              <li key={`${aula.trilha}/${aula.topico}/${aula.slug}`}>
+              <li key={urlDaAula(aula)}>
                 <Link
-                  href={`/aulas/${aula.trilha}/${aula.topico}/${aula.slug}`}
+                  href={urlDaAula(aula)}
                   className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 hover:text-destaque"
                 >
-                  <span className="font-bold">{aula.titulo}</span>
+                  <span className="flex items-baseline gap-x-2">
+                    <SeloLida
+                      trilhaId={aula.trilha}
+                      topicoId={aula.topico}
+                      slug={aula.slug}
+                    />
+                    <span className="font-bold">{aula.titulo}</span>
+                  </span>
                   <span className="flex flex-wrap gap-x-4 text-texto-suave">
                     <span>{getTopico(aula.trilha, aula.topico)?.titulo}</span>
                     {aula.duracaoMin && <span>{aula.duracaoMin} min</span>}

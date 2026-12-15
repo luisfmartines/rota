@@ -1,0 +1,199 @@
+---
+titulo: A estrutura de uma página com HTML semântico
+trilha: fullstack-remoto
+topico: html-semantico
+ordem: 1
+resumo: Troque uma página feita só de div por regiões, títulos e controles que navegador, leitor de tela e colegas entendem.
+duracaoMin: 8
+publicada: false
+atualizadaEm: 2026-12-15
+---
+
+## Por que isso importa
+
+Abra o código de um projeto antigo e é comum achar `div` dentro de `div` dentro de `div`. Na tela, funciona. Mas quem lê o código precisa adivinhar o que cada caixa representa, e quem usa leitor de tela também.
+
+Em um time remoto, a pessoa que revisa seu código pode estar dormindo enquanto você trabalha. Um `<nav>` responde sozinho a uma pergunta que uma `<div class="box-2">` deixaria aberta até o dia seguinte. E, em um teste prático de frontend, o HTML é uma das primeiras coisas que dá para ler.
+
+## Cada tag diz o que o conteúdo é
+
+HTML **semântico** é escolher a tag pelo significado do conteúdo, não pela aparência. A aparência é trabalho do CSS.
+
+Compare estes dois trechos:
+
+```html
+<div class="menu">
+  <div onclick="abrirMenu()">Menu</div>
+</div>
+
+<nav>
+  <button type="button" onclick="abrirMenu()">Menu</button>
+</nav>
+```
+
+Com CSS, os dois podem ficar idênticos. Só que o segundo entrega coisas que o primeiro não tem:
+
+- O `<button>` recebe foco com a tecla Tab e funciona com Enter e Espaço.
+- O leitor de tela anuncia que aquilo é um botão.
+- O `<nav>` avisa que ali dentro há links de navegação.
+
+Com a `div`, você teria que programar tudo isso.
+
+<Nota tipo="dica">
+
+Na dúvida entre link e botão, pergunte o que acontece no clique. Se leva a outro endereço, é `<a href="...">`. Se faz algo na página, como abrir um menu ou salvar, é `<button>`.
+
+</Nota>
+
+## As regiões da página
+
+Algumas tags criam **landmarks**: regiões que o leitor de tela conhece pelo nome. Com elas, a pessoa pula direto para o conteúdo, sem ouvir o menu inteiro a cada página.
+
+Estas são as que você mais vai usar:
+
+- `<header>`: o topo do site, com logo e navegação.
+- `<nav>`: um grupo importante de links. Nem toda lista de links precisa de um.
+- `<main>`: o conteúdo principal, aquilo que só existe nesta página. Use um só visível por página.
+- `<aside>`: conteúdo complementar, como uma lista de posts relacionados.
+- `<footer>`: o fim do site, com contato e direitos autorais.
+
+Se houver mais de um `<nav>`, dê um nome a cada um com `aria-label`, como `aria-label="Principal"`. Não escreva "Navegação principal": o leitor de tela já diz que é uma navegação, e a palavra sairia repetida.
+
+<Nota tipo="atencao">
+
+`<header>` e `<footer>` só são regiões da página inteira quando estão fora de `<main>`, `<article>`, `<section>`, `<aside>` e `<nav>`. Dentro de um `<article>`, por exemplo, o `<header>` é só o topo daquele artigo. Isso é válido e útil, mas não cria um landmark.
+
+</Nota>
+
+### E dentro do main?
+
+Aqui aparecem as duas tags que mais confundem:
+
+- `<article>`: algo que faz sentido sozinho, fora da página. Um post, um card de produto, um comentário.
+- `<section>`: uma parte de um assunto maior, quase sempre com um título próprio.
+
+Um bom teste para `<article>`: se você copiasse só aquele pedaço para outro site, ele ainda faria sentido?
+
+E a `<div>` continua existindo. Se a caixa serve só para o CSS, para alinhar ou dar espaço, ela é a escolha certa.
+
+## Os títulos são o índice
+
+De `<h1>` a `<h6>`, os títulos montam o índice da página. Muita gente que usa leitor de tela navega pulando de título em título, do mesmo jeito que você corre os olhos procurando o texto grande.
+
+Três regras resolvem quase tudo:
+
+1. Use um `<h1>` por página, dizendo do que ela trata.
+2. Não pule níveis ao descer: depois de um `<h2>` vem um `<h3>`, não um `<h4>`.
+3. Escolha o nível pela hierarquia. Ficou grande demais? Mude o `font-size` no CSS.
+
+<Nota tipo="atencao">
+
+Colocar um `<h1>` dentro de uma `<section>` não o transforma em subtítulo. Essa ideia existiu em versões antigas da especificação, e você ainda vai achar tutoriais com ela. Escreva o nível certo você mesmo.
+
+</Nota>
+
+## Uma página completa
+
+Juntando tudo, esta é a página de uma desenvolvedora fictícia. Salve como `index.html` e abra no navegador:
+
+```html
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ana Souza, desenvolvedora frontend</title>
+  </head>
+  <body>
+    <header>
+      <a href="/">Ana Souza</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Desenvolvedora frontend</h1>
+      <p>Crio interfaces rápidas e acessíveis.</p>
+
+      <section id="projetos">
+        <h2>Projetos</h2>
+
+        <article>
+          <h3>Lista de compras</h3>
+          <p>Um app que funciona sem internet.</p>
+          <a href="/projetos/lista">Ver o projeto Lista de compras</a>
+        </article>
+
+        <article>
+          <h3>Painel de clima</h3>
+          <p>A previsão da semana em uma tela só.</p>
+          <a href="/projetos/clima">Ver o projeto Painel de clima</a>
+        </article>
+      </section>
+
+      <section id="contato">
+        <h2>Contato</h2>
+        <p>Escreva para <a href="mailto:ana@example.com">ana@example.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Feito por Ana Souza</p>
+    </footer>
+  </body>
+</html>
+```
+
+Repare em quatro escolhas:
+
+- O `lang="pt-BR"` informa o idioma, e o leitor de tela pode usar a pronúncia certa.
+- O menu é uma lista, porque é isso que ele é: uma lista de links.
+- Cada projeto é um `<article>`, pois faria sentido sozinho em outra página.
+- O texto de cada link diz aonde ele leva. Dois links "Ver mais" seriam iguais para quem ouve só os links.
+
+Sem nenhum CSS, a página já é legível e tem ordem. Esse é um bom sinal: a estrutura está no HTML, não na aparência.
+
+## Confira como um revisor
+
+<Passos>
+
+1. Salve o exemplo como `index.html` e abra no navegador. Aperte Tab várias vezes: o foco deve passar por todos os links, na ordem em que aparecem.
+2. Abra o DevTools, vá em Console e cole o código que está logo abaixo desta lista. Ele mostra o índice da página, com um recuo por nível. Se o navegador bloquear a colagem, siga o aviso que ele mostra.
+3. Troque um `<h3>` por `<h5>`, recarregue e rode o código de novo. O recuo a mais denuncia o nível pulado. Desfaça a troca.
+4. Abra o [validador do W3C](https://validator.w3.org/nu/), escolha **text input**, cole o HTML e envie. O resultado não deve ter nenhum erro.
+
+</Passos>
+
+```js
+document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((titulo) => {
+  const nivel = Number(titulo.tagName[1]);
+  console.log("  ".repeat(nivel - 1) + titulo.tagName + " " + titulo.textContent);
+});
+```
+
+<Nota tipo="dica">
+
+O validador acha erros de HTML, mas não sabe se você escolheu a tag certa. Uma página feita só de `div` também passa sem erros.
+
+</Nota>
+
+## Agora sem modelo
+
+<Exercicio
+  titulo="Um post de blog com comentários"
+  dica="Pergunte o que faria sentido sozinho em outra página. O post faz. E cada comentário? A especificação permite um article dentro de outro quando o de dentro tem relação com o de fora."
+>
+
+Escreva o HTML, sem CSS, de uma página de blog com: topo do site com menu, um post com título, data e dois subtítulos, três comentários e uma lista de posts relacionados. Antes de escrever, anote que tag cada parte vai usar e por quê. No fim, confira o índice de títulos e passe a página no validador.
+
+</Exercicio>
+
+## Para ir além
+
+- [MDN: Structuring documents](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
+- [MDN: elementos de título, h1 a h6](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements)
+- [W3C: Landmark Regions](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/)

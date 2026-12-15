@@ -1,0 +1,84 @@
+---
+titulo: Flexbox na prática
+trilha: fullstack-remoto
+topico: css-moderno
+ordem: 1
+resumo: Monte um cabeçalho que se ajusta ao celular com flexbox e entenda os dois eixos que explicam quase tudo.
+duracaoMin: 5
+publicada: true
+atualizadaEm: 2026-12-15
+---
+
+Flexbox distribui itens em **uma direção**: uma linha ou uma coluna. Cabeçalho, barra de botões e lista de etiquetas são exemplos que você vai montar com ele toda semana.
+
+## Os dois eixos
+
+Quando um elemento recebe `display: flex`, os filhos diretos viram itens flexíveis. A partir daí, tudo depende de dois eixos:
+
+- **Eixo principal:** a direção dos itens, definida por `flex-direction`. O padrão é `row`, uma linha. Quem alinha nele é o `justify-content`.
+- **Eixo transversal:** o que cruza o principal. Quem alinha nele é o `align-items`.
+
+<Nota tipo="atencao">
+
+Com `flex-direction: column`, os eixos trocam de lugar: `justify-content` passa a alinhar na vertical e `align-items`, na horizontal.
+
+</Nota>
+
+## Um cabeçalho de verdade
+
+Logo de um lado, links do outro, tudo centralizado na altura:
+
+```html
+<header class="cabecalho">
+  <a href="/">Rota</a>
+  <nav class="links">
+    <a href="/roadmaps">Roadmaps</a>
+    <a href="/aulas">Aulas</a>
+  </nav>
+</header>
+```
+
+```css
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap; /* sem espaço, os links descem para outra linha */
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+```
+
+<Nota tipo="dica">
+
+Prefira `gap` a `margin` para separar os itens. Ele só cria espaço **entre** eles, sem sobra nas pontas.
+
+</Nota>
+
+## Monte você
+
+<Passos>
+
+1. Crie um arquivo `index.html`, cole o HTML acima e coloque o CSS em uma tag `<style>`.
+2. Abra no navegador e diminua a largura da janela até os links descerem.
+3. No DevTools, clique na etiqueta `flex` ao lado do `<header>` para ver os eixos desenhados na tela.
+4. Troque `space-between` por `center` e depois por `flex-end`. Observe em qual eixo os itens se movem.
+
+</Passos>
+
+<Exercicio
+  titulo="Empurre só o último link"
+  dica="Uma margem automática ocupa todo o espaço livre do lado em que ela está. Experimente margin-left: auto no item que deve ir para a direita."
+>
+
+Faça uma barra com três links em que os dois primeiros ficam à esquerda e o último, "Entrar", fica à direita. Use um único contêiner flex, sem criar elementos extras.
+
+</Exercicio>
+
+## Para ir além
+
+- [MDN: CSS layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout)
