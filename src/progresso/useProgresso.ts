@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import {
   CHAVE_PROGRESSO,
   PROGRESSO_VAZIO,
+  desmarcarAula,
   desmarcarTopico,
   gravar,
   ler,
@@ -65,6 +66,8 @@ const acoes = {
     atualizar((p) => desmarcarTopico(p, trilhaId, topicoId)),
   marcarAula: (trilhaId: string, topicoId: string, aulaSlug: string) =>
     atualizar((p) => marcarAula(p, trilhaId, topicoId, aulaSlug, agora())),
+  desmarcarAula: (trilhaId: string, topicoId: string, aulaSlug: string) =>
+    atualizar((p) => desmarcarAula(p, trilhaId, topicoId, aulaSlug)),
   limparTrilha: (trilhaId: string) =>
     atualizar((p) => limparTrilha(p, trilhaId)),
 };

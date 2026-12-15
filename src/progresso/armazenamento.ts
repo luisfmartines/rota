@@ -99,6 +99,18 @@ export function desmarcarTopico(
   return { ...progresso, topicos };
 }
 
+export function aulaLida(
+  progresso: Progresso,
+  trilhaId: string,
+  topicoId: string,
+  aulaSlug: string,
+): boolean {
+  return Object.hasOwn(
+    progresso.aulas,
+    `${trilhaId}/${topicoId}/${aulaSlug}`,
+  );
+}
+
 export function marcarAula(
   progresso: Progresso,
   trilhaId: string,
@@ -113,6 +125,17 @@ export function marcarAula(
       [`${trilhaId}/${topicoId}/${aulaSlug}`]: data,
     },
   };
+}
+
+export function desmarcarAula(
+  progresso: Progresso,
+  trilhaId: string,
+  topicoId: string,
+  aulaSlug: string,
+): Progresso {
+  const aulas = { ...progresso.aulas };
+  delete aulas[`${trilhaId}/${topicoId}/${aulaSlug}`];
+  return { ...progresso, aulas };
 }
 
 /** Apaga só os tópicos da trilha; as aulas lidas continuam. */

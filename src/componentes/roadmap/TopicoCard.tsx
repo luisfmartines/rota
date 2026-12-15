@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { AulasLidas } from "@/componentes/aula/AulasLidas";
+import { contar } from "@/componentes/contar";
+import { getAulasDoTopico, urlDaAula } from "@/conteudo/aulas";
 import type { Topico } from "@/conteudo/tipos";
 import { RecursoCard } from "./RecursoCard";
 import { TopicoExpansivel } from "./TopicoExpansivel";
@@ -11,6 +15,7 @@ type Props = {
 /** Conteúdo do tópico, renderizado no servidor; só abrir/fechar é client. */
 export function TopicoCard({ topico, trilhaId, idsDaFase }: Props) {
   const { id, titulo, resumo, ferramentas = [], recursos = [] } = topico;
+  const aulas = getAulasDoTopico(trilhaId, id);
 
   return (
     <TopicoExpansivel
@@ -50,7 +55,24 @@ export function TopicoCard({ topico, trilhaId, idsDaFase }: Props) {
         </>
       )}
 
-      <p className="mt-6 text-texto-suave">Aulas em breve</p>
+      {aulas.length > 0 ? (
+        <p className="mt-6 flex flex-wrap items-center gap-x-4">
+          <Link
+            href={urlDaAula(aulas[0])}
+            className="flex min-h-11 items-center font-bold underline decoration-destaque decoration-2 underline-offset-4 hover:text-destaque"
+          >
+            {contar(aulas.length, "aula", "aulas")}
+            <span aria-hidden="true">&nbsp;→</span>
+          </Link>
+          <AulasLidas
+            trilhaId={trilhaId}
+            topicoId={id}
+            slugs={aulas.map(({ slug }) => slug)}
+          />
+        </p>
+      ) : (
+        <p className="mt-6 text-texto-suave">Aulas em breve</p>
+      )}
     </TopicoExpansivel>
   );
 }
