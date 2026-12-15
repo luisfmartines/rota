@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Tema escuro, o padrão do site: asfalto com amarelo de sinalização. */
+:root {
+  color-scheme: dark;
+
+  --fundo: #131518;
+  --superficie: #1c1f24;
+  --borda: #343941;
+  --texto: #eceae4;
+  --texto-suave: #a5a9b0;
+  --destaque: #f0c04a;
+  --sucesso: #7cc29a;
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-borda: var(--borda);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-destaque: var(--destaque);
+  --color-sucesso: var(--sucesso);
+
+  --font-sans: var(--font-schibsted-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+@layer base {
+  body {
+    background-color: var(--fundo);
+    color: var(--texto);
+  }
+}
